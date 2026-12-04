@@ -9,7 +9,10 @@
     // el Worker responde primero solo aquí; todo lo demás se sirve directo como archivo estático
     "run_worker_first": ["/api/*", "/media/*"]
   },
-  // se crea sola en el primer despliegue (aprovisionamiento automático de Wrangler)
+  // archivos subidos (canciones, videos, imágenes): se crea solo en el primer despliegue
   "kv_namespaces": [{ "binding": "SOWP" }],
+  // contenido, contraseña y sesiones: guardado inmediato (plan gratuito: Durable Object con SQLite)
+  "durable_objects": { "bindings": [{ "name": "DB", "class_name": "Store" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Store"] }],
   "observability": { "enabled": true }
 }
