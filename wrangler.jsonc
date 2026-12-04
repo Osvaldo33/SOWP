@@ -1,0 +1,15 @@
+{
+  // SOWP · portafolio: sitio estático + servidor del administrador (Cloudflare Worker)
+  "name": "sowp",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    // el Worker responde primero solo aquí; todo lo demás se sirve directo como archivo estático
+    "run_worker_first": ["/api/*", "/media/*"]
+  },
+  // se crea sola en el primer despliegue (aprovisionamiento automático de Wrangler)
+  "kv_namespaces": [{ "binding": "SOWP" }],
+  "observability": { "enabled": true }
+}

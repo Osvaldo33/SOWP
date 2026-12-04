@@ -1,9 +1,25 @@
 # SOWP · Portafolio
 
-Sitio estático del portafolio de SOWP (Osvaldo Cerón). Se publica tal cual: no necesita build.
+Portafolio de SOWP (Osvaldo Cerón). Página estática + un pequeño servidor (Cloudflare Worker) para el administrador.
 
 - `index.html`: la página
 - `assets/`: videos, imágenes y música
-- `_headers`: caché de un año para `assets/` (Cloudflare Pages y Netlify)
+- `_headers`: caché de un año para `assets/`
+- `worker/index.js`: servidor del administrador (guarda textos, canciones, fondos y videos de proyectos)
+- `wrangler.jsonc`: configuración de Cloudflare (nombre `sowp`, almacenamiento KV `SOWP`)
+- `.assetsignore`: archivos que no se publican como parte del sitio
 
-Publicación en Cloudflare Pages: Framework preset **None**, build command vacío, output directory `/`.
+## Publicación (Cloudflare Workers, conectado a GitHub)
+
+Cada `git push` a `main` vuelve a publicar con `npx wrangler deploy`. El almacenamiento KV se crea solo en el primer despliegue.
+
+## Administrador
+
+1. Abre el sitio con `?admin` al final, por ejemplo `https://sowp.osvaldoceron31.workers.dev/?admin`, y toca **⚙ Admin**.
+2. La primera vez te pide **crear la contraseña** (mínimo 8 caracteres). Después solo inicia sesión.
+   - Opcional: en Cloudflare → Workers → sowp → Settings → Variables and Secrets, agrega un secreto `ADMIN_PASSWORD`; si existe, esa es la contraseña.
+3. Sube canciones, fondos y videos de proyectos; cuando termine cada subida toca **Publicar cambios**. Lo verá cualquier visitante (puede tardar hasta un minuto en otros dispositivos).
+
+Límites del plan gratuito: hasta 200 MB por archivo y unas 1000 escrituras al día (un video de 80 MB usa unas 11).
+
+En Netlify o en una copia sin servidor, el administrador guarda solo en el navegador donde se edita.
